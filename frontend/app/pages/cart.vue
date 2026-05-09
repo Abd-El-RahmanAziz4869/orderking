@@ -62,17 +62,35 @@ async function submit() {
 
 <template>
   <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-    <h1 class="text-2xl font-bold text-neutral-900 sm:text-3xl">Your cart</h1>
-    <p v-if="cart.restaurantName.value" class="mt-1 text-sm text-neutral-600">
+    <h1 class="text-2xl font-bold text-neutral-900 sm:text-3xl">
+      Your cart
+    </h1>
+    <p
+      v-if="cart.restaurantName.value"
+      class="mt-1 text-sm text-neutral-600"
+    >
       Ordering from <span class="font-semibold">{{ cart.restaurantName.value }}</span>
     </p>
 
-    <div v-if="cart.isEmpty.value" class="card mt-8 p-12 text-center">
-      <p class="text-neutral-600">Your cart is empty.</p>
-      <NuxtLink to="/" class="btn-primary mt-6 inline-flex">Browse the menu</NuxtLink>
+    <div
+      v-if="cart.isEmpty.value"
+      class="card mt-8 p-12 text-center"
+    >
+      <p class="text-neutral-600">
+        Your cart is empty.
+      </p>
+      <NuxtLink
+        to="/"
+        class="btn-primary mt-6 inline-flex"
+      >
+        Browse the menu
+      </NuxtLink>
     </div>
 
-    <div v-else class="mt-8 grid gap-8 lg:grid-cols-[2fr_1fr]">
+    <div
+      v-else
+      class="mt-8 grid gap-8 lg:grid-cols-[2fr_1fr]"
+    >
       <ul class="card divide-y divide-neutral-200">
         <li
           v-for="line in cart.lines.value"
@@ -85,11 +103,18 @@ async function submit() {
             :alt="line.name"
             class="h-16 w-16 flex-none rounded-lg object-cover"
           >
-          <div v-else class="h-16 w-16 flex-none rounded-lg bg-neutral-100" />
+          <div
+            v-else
+            class="h-16 w-16 flex-none rounded-lg bg-neutral-100"
+          />
 
           <div class="min-w-0 flex-1">
-            <p class="truncate font-medium text-neutral-900">{{ line.name }}</p>
-            <p class="text-sm text-neutral-500">{{ formatPrice(line.priceCents) }} each</p>
+            <p class="truncate font-medium text-neutral-900">
+              {{ line.name }}
+            </p>
+            <p class="text-sm text-neutral-500">
+              {{ formatPrice(line.priceCents) }} each
+            </p>
           </div>
 
           <div class="flex items-center gap-1">
@@ -98,14 +123,18 @@ async function submit() {
               aria-label="Decrease quantity"
               class="btn-ghost h-8 w-8 !p-0 text-base"
               @click="cart.decrement(line.menuItemId)"
-            >−</button>
+            >
+              −
+            </button>
             <span class="w-8 text-center text-sm font-semibold">{{ line.quantity }}</span>
             <button
               type="button"
               aria-label="Increase quantity"
               class="btn-ghost h-8 w-8 !p-0 text-base"
               @click="cart.increment(line.menuItemId)"
-            >+</button>
+            >
+              +
+            </button>
           </div>
 
           <div class="w-20 text-right font-semibold text-neutral-900">
@@ -136,18 +165,35 @@ async function submit() {
         </li>
       </ul>
 
-      <form class="card space-y-4 p-5" @submit.prevent="submit">
-        <h2 class="text-lg font-semibold">Checkout</h2>
+      <form
+        class="card space-y-4 p-5"
+        @submit.prevent="submit"
+      >
+        <h2 class="text-lg font-semibold">
+          Checkout
+        </h2>
 
         <div>
-          <label class="mb-1 block text-sm font-medium text-neutral-700" for="name">
+          <label
+            class="mb-1 block text-sm font-medium text-neutral-700"
+            for="name"
+          >
             Full name
           </label>
-          <input id="name" v-model="form.customerName" type="text" class="input" required>
+          <input
+            id="name"
+            v-model="form.customerName"
+            type="text"
+            class="input"
+            required
+          >
         </div>
 
         <div>
-          <label class="mb-1 block text-sm font-medium text-neutral-700" for="phone">
+          <label
+            class="mb-1 block text-sm font-medium text-neutral-700"
+            for="phone"
+          >
             Phone number
           </label>
           <input
@@ -161,17 +207,34 @@ async function submit() {
         </div>
 
         <div>
-          <label class="mb-1 block text-sm font-medium text-neutral-700" for="address">
+          <label
+            class="mb-1 block text-sm font-medium text-neutral-700"
+            for="address"
+          >
             Delivery address
           </label>
-          <input id="address" v-model="form.address" type="text" class="input" required>
+          <input
+            id="address"
+            v-model="form.address"
+            type="text"
+            class="input"
+            required
+          >
         </div>
 
         <div>
-          <label class="mb-1 block text-sm font-medium text-neutral-700" for="notes">
+          <label
+            class="mb-1 block text-sm font-medium text-neutral-700"
+            for="notes"
+          >
             Notes <span class="text-neutral-400">(optional)</span>
           </label>
-          <textarea id="notes" v-model="form.notes" rows="2" class="input resize-none" />
+          <textarea
+            id="notes"
+            v-model="form.notes"
+            rows="2"
+            class="input resize-none"
+          />
         </div>
 
         <div class="space-y-1.5 border-t border-neutral-200 pt-4 text-sm">
@@ -192,14 +255,22 @@ async function submit() {
         <div
           v-if="errorMessage"
           class="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700"
-        >{{ errorMessage }}</div>
+        >
+          {{ errorMessage }}
+        </div>
 
-        <button type="submit" class="btn-primary w-full" :disabled="submitting">
+        <button
+          type="submit"
+          class="btn-primary w-full"
+          :disabled="submitting"
+        >
           <span v-if="submitting">Placing order...</span>
           <span v-else>Place order &middot; {{ formatPrice(totalCents) }}</span>
         </button>
 
-        <p class="text-center text-xs text-neutral-400">Mock payment — no card required.</p>
+        <p class="text-center text-xs text-neutral-400">
+          Mock payment — no card required.
+        </p>
       </form>
     </div>
   </section>

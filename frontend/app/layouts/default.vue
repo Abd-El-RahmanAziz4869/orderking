@@ -6,7 +6,10 @@ const cart = useCart();
   <div class="min-h-screen flex flex-col">
     <header class="sticky top-0 z-30 border-b border-neutral-200 bg-white/80 backdrop-blur">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <NuxtLink to="/" class="flex items-center gap-2">
+        <NuxtLink
+          to="/"
+          class="flex items-center gap-2"
+        >
           <span
             class="grid h-9 w-9 place-items-center rounded-lg bg-brand-600 text-white font-bold"
           >OK</span>
@@ -18,7 +21,9 @@ const cart = useCart();
             to="/"
             class="hover:text-neutral-900"
             active-class="text-neutral-900"
-          >Menu</NuxtLink>
+          >
+            Menu
+          </NuxtLink>
         </nav>
 
         <NuxtLink
@@ -37,8 +42,16 @@ const cart = useCart();
           >
             <path d="M6 6h15l-1.5 9h-13z" />
             <path d="M6 6L5 3H2" />
-            <circle cx="9" cy="20" r="1.5" />
-            <circle cx="18" cy="20" r="1.5" />
+            <circle
+              cx="9"
+              cy="20"
+              r="1.5"
+            />
+            <circle
+              cx="18"
+              cy="20"
+              r="1.5"
+            />
           </svg>
           Cart
           <span

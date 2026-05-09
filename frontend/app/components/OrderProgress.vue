@@ -19,11 +19,17 @@ const currentIndex = computed(() => {
 </script>
 
 <template>
-  <div v-if="props.status === 'CANCELLED'" class="rounded-lg bg-rose-50 p-4 text-rose-700">
+  <div
+    v-if="props.status === 'CANCELLED'"
+    class="rounded-lg bg-rose-50 p-4 text-rose-700"
+  >
     This order was cancelled.
   </div>
 
-  <ol v-else class="flex w-full items-center">
+  <ol
+    v-else
+    class="flex w-full items-center"
+  >
     <li
       v-for="(step, i) in steps"
       :key="step.key"

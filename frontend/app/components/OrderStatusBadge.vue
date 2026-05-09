@@ -23,5 +23,8 @@ const labels: Record<OrderStatus, string> = {
 </script>
 
 <template>
-  <span class="badge" :class="styles[props.status]">{{ labels[props.status] }}</span>
+  <span
+    class="badge"
+    :class="styles[props.status]"
+  >{{ labels[props.status] }}</span>
 </template>

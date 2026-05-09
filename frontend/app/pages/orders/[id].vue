@@ -17,12 +17,25 @@ const { data: order, error } = await useAsyncData<Order>(
 
 <template>
   <section class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
-    <div v-if="error" class="card p-8 text-center">
-      <p class="text-neutral-700">We couldn't find that order.</p>
-      <NuxtLink to="/" class="btn-primary mt-4 inline-flex">Back to menu</NuxtLink>
+    <div
+      v-if="error"
+      class="card p-8 text-center"
+    >
+      <p class="text-neutral-700">
+        We couldn't find that order.
+      </p>
+      <NuxtLink
+        to="/"
+        class="btn-primary mt-4 inline-flex"
+      >
+        Back to menu
+      </NuxtLink>
     </div>
 
-    <div v-else-if="order" class="space-y-8">
+    <div
+      v-else-if="order"
+      class="space-y-8"
+    >
       <div class="text-center">
         <div
           class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-100 text-emerald-600"
@@ -53,7 +66,9 @@ const { data: order, error } = await useAsyncData<Order>(
 
       <div class="card p-6">
         <div class="mb-4 flex items-center justify-between">
-          <h2 class="font-semibold">Order summary</h2>
+          <h2 class="font-semibold">
+            Order summary
+          </h2>
           <OrderStatusBadge :status="order.status" />
         </div>
 
@@ -83,30 +98,58 @@ const { data: order, error } = await useAsyncData<Order>(
 
       <div class="card grid gap-4 p-6 sm:grid-cols-2">
         <div>
-          <p class="text-xs uppercase tracking-wide text-neutral-500">Restaurant</p>
-          <p class="mt-1 font-medium">{{ order.restaurant?.name }}</p>
-          <p class="text-sm text-neutral-500">{{ order.restaurant?.address }}</p>
+          <p class="text-xs uppercase tracking-wide text-neutral-500">
+            Restaurant
+          </p>
+          <p class="mt-1 font-medium">
+            {{ order.restaurant?.name }}
+          </p>
+          <p class="text-sm text-neutral-500">
+            {{ order.restaurant?.address }}
+          </p>
         </div>
         <div>
-          <p class="text-xs uppercase tracking-wide text-neutral-500">Deliver to</p>
-          <p class="mt-1 font-medium">{{ order.address }}</p>
-          <p class="text-sm text-neutral-500">{{ order.customerPhone }}</p>
+          <p class="text-xs uppercase tracking-wide text-neutral-500">
+            Deliver to
+          </p>
+          <p class="mt-1 font-medium">
+            {{ order.address }}
+          </p>
+          <p class="text-sm text-neutral-500">
+            {{ order.customerPhone }}
+          </p>
         </div>
         <div>
-          <p class="text-xs uppercase tracking-wide text-neutral-500">Placed at</p>
-          <p class="mt-1 font-medium">{{ formatDateTime(order.createdAt) }}</p>
+          <p class="text-xs uppercase tracking-wide text-neutral-500">
+            Placed at
+          </p>
+          <p class="mt-1 font-medium">
+            {{ formatDateTime(order.createdAt) }}
+          </p>
         </div>
         <div>
-          <p class="text-xs uppercase tracking-wide text-neutral-500">Payment ref</p>
-          <p class="mt-1 font-mono text-sm">{{ order.paymentRef }}</p>
+          <p class="text-xs uppercase tracking-wide text-neutral-500">
+            Payment ref
+          </p>
+          <p class="mt-1 font-mono text-sm">
+            {{ order.paymentRef }}
+          </p>
         </div>
       </div>
 
       <div class="flex flex-col gap-3 sm:flex-row sm:justify-center">
-        <NuxtLink :to="`/orders/${order.id}/track`" class="btn-primary">
+        <NuxtLink
+          :to="`/orders/${order.id}/track`"
+          class="btn-primary"
+        >
           Track this order
         </NuxtLink>
-        <NuxtLink to="/" class="btn-secondary">Order something else</NuxtLink>
+        <NuxtLink
+          to="/"
+          class="btn-secondary"
+        >
+          Order something else
+        </NuxtLink>
       </div>
     </div>
   </section>

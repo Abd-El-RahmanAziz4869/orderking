@@ -28,14 +28,19 @@ onScopeDispose(() => timer && clearTimeout(timer));
         loading="lazy"
         class="h-full w-full object-cover transition group-hover:scale-105"
       >
-      <div v-else class="grid h-full w-full place-items-center text-neutral-400">
+      <div
+        v-else
+        class="grid h-full w-full place-items-center text-neutral-400"
+      >
         <span class="text-sm">No image</span>
       </div>
     </div>
 
     <div class="flex flex-1 flex-col p-4">
       <div class="flex items-start justify-between gap-2">
-        <h3 class="text-base font-semibold text-neutral-900">{{ props.item.name }}</h3>
+        <h3 class="text-base font-semibold text-neutral-900">
+          {{ props.item.name }}
+        </h3>
         <span class="text-base font-semibold text-brand-700">
           {{ formatPrice(props.item.priceCents) }}
         </span>
